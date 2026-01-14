@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:orders-db  # In-memory H2 database; data disappears when app stops
+    driver-class-name: org.h2.Driver  # JDBC driver for H2
+    username: sa  # Database username (default for H2)
+    password:    # Database password (empty for default H2)
+
+  jpa:
+    hibernate:
+      ddl-auto: update  # Automatically create/update tables based on JPA entities; convenient for development/demo
+#    show-sql: true       # Print SQL statements to logs for debugging and learning
+    properties:
+      hibernate:
+        format_sql: true # Format SQL for readability in logs
+
+  h2:
+    console:
+      enabled: true     # Enable H2 web console for inspecting database
+      path: /h2-console # Web path to access H2 console, e.g., http://localhost:8080/h2-console
+
+  kafka:
+    bootstrap-servers: localhost:9092 # Kafka broker address
+    consumer:
+      group-id: orders-group         # Consumer group identifier; controls which messages are delivered to this group
+      auto-offset-reset: earliest    # Start reading from the beginning of the topic if no previous offset is found
+      enable-auto-commit: false      # Disable automatic commit of offsets; we handle commits manually
+    producer:
+      acks: all                      # Wait for all broker replicas to acknowledge the message for maximum reliability
+    listener:
+      ack-mode: manual               # Listener uses manual acknowledgment; call ack.acknowledge() to commit offsets
