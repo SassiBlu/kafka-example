@@ -1,6 +1,6 @@
 package com.example.kafka.demo.service;
 
-import com.example.kafka.demo.kafka.OrderEventProducer;
+import com.example.kafka.demo.kafka.producer.OrderEventProducer;
 import com.example.kafka.demo.model.Order;
 import com.example.kafka.demo.model.OrderStatus;
 import com.example.kafka.demo.repository.OrderRepository;
@@ -41,4 +41,28 @@ public class OrderService {
         // Return the saved order
         return saved;
     }
+
+    @Transactional
+    public void markOrderAsProcessed(Long orderId) {
+        // Retrieve the order by ID, throw if not found
+        Order order = repository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));
+
+        order.setStatus(OrderStatus.PROCESSED);
+    }
+
+    @Transactional
+    public void markOrderAsProcessing(Long orderId) {
+        Order order = repository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));
+        order.setStatus(OrderStatus.PROCESSING);
+    }
+
+    @Transactional
+    public void markOrderAsFailed(Long orderId) {
+        Order order = repository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found: " + orderId));
+        order.setStatus(OrderStatus.FAILED);
+    }
+
 }
